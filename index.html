@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Westhill Institute - Excelencia Académica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2042;
+    --navy-deep:#0a1730;
+    --cream:#f5efe1;
+    --paper:#fbf7ec;
+    --gold:#b8860b;
+    --gold-bright:#d4a017;
+    --ink:#1a1a1a;
+    --line:rgba(15,32,66,0.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .container{max-width:980px;margin:0 auto;padding:48px 56px;}
+  @media (max-width:780px){.container{padding:32px 20px;}}
+
+  header{background:var(--navy);color:var(--cream);padding:72px 56px 80px;position:relative;overflow:hidden;}
+  header::before{content:"";position:absolute;top:-60px;right:-60px;width:360px;height:360px;background:radial-gradient(circle,rgba(184,134,11,0.18),transparent 70%);pointer-events:none;}
+  .header-inner{max-width:980px;margin:0 auto;position:relative;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:22px;}
+  h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(44px,6vw,80px);line-height:0.98;letter-spacing:-0.025em;color:var(--cream);}
+  h1 em{font-style:italic;color:var(--gold-bright);font-weight:400;}
+  .subtitle{margin-top:22px;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(18px,2vw,24px);line-height:1.4;color:rgba(245,239,225,0.85);max-width:720px;}
+  @media (max-width:780px){header{padding:48px 24px 56px;}}
+
+  section{margin-top:72px;}
+  section:first-of-type{margin-top:0;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+  .eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:var(--gold);}
+  h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1;color:var(--navy);letter-spacing:-0.02em;margin-bottom:20px;}
+  h2 em{font-style:italic;color:var(--gold);}
+  .lede{font-family:'Fraunces',serif;font-weight:300;font-size:19px;line-height:1.5;color:var(--ink);max-width:740px;margin-bottom:32px;}
+  .lede strong{font-weight:500;color:var(--navy);}
+
+  .headline-fact{background:var(--navy);color:var(--cream);padding:44px 48px;margin-bottom:32px;display:flex;align-items:center;gap:36px;position:relative;overflow:hidden;}
+  .headline-fact::before{content:"";position:absolute;top:-40px;right:-40px;width:280px;height:280px;background:radial-gradient(circle,rgba(184,134,11,0.15),transparent 70%);}
+  .hf-num{font-family:'Fraunces',serif;font-weight:300;font-size:104px;line-height:0.85;color:var(--gold-bright);letter-spacing:-0.03em;flex-shrink:0;position:relative;}
+  .hf-num small{font-size:36px;color:var(--cream);opacity:0.6;}
+  .hf-text{font-family:'Fraunces',serif;font-size:26px;line-height:1.25;font-weight:300;letter-spacing:-0.01em;position:relative;}
+  .hf-text strong{color:var(--gold-bright);font-weight:500;}
+  @media (max-width:780px){.headline-fact{flex-direction:column;align-items:flex-start;gap:16px;padding:32px 24px;} .hf-num{font-size:72px;} .hf-text{font-size:21px;}}
+
+  .ib-hero{background:var(--navy);color:var(--cream);padding:56px 48px;margin-bottom:32px;position:relative;overflow:hidden;}
+  .ib-hero::before{content:"";position:absolute;top:-60px;right:-60px;width:340px;height:340px;background:radial-gradient(circle,rgba(184,134,11,0.18),transparent 70%);}
+  .ib-hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:20px;position:relative;}
+  .ib-hero h3{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(34px,4.5vw,52px);line-height:1.05;letter-spacing:-0.02em;color:var(--cream);margin-bottom:28px;position:relative;}
+  .ib-hero h3 em{font-style:italic;color:var(--gold-bright);font-weight:400;}
+  .ib-hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(245,239,225,0.2);border:1px solid rgba(245,239,225,0.2);margin-top:32px;position:relative;}
+  .ib-hero-cell{background:var(--navy);padding:28px 22px;}
+  .ib-hero-num{font-family:'Fraunces',serif;font-weight:400;font-size:58px;color:var(--gold-bright);line-height:1;letter-spacing:-0.02em;}
+  .ib-hero-num small{font-size:20px;color:rgba(245,239,225,0.7);}
+  .ib-hero-lbl{margin-top:12px;font-size:14px;line-height:1.5;color:rgba(245,239,225,0.9);font-weight:400;}
+  .ib-hero-lbl strong{color:var(--gold-bright);font-weight:600;}
+  @media (max-width:780px){.ib-hero{padding:36px 24px;} .ib-hero-grid{grid-template-columns:1fr;}}
+
+  .ib-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px;}
+  .ib-card{background:var(--cream);border-left:4px solid var(--gold);padding:30px 28px;}
+  .ib-card-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+  .ib-card-title{font-family:'Fraunces',serif;font-weight:500;font-size:24px;line-height:1.15;color:var(--navy);letter-spacing:-0.01em;margin-bottom:14px;}
+  .ib-card-body{font-size:15px;line-height:1.55;color:var(--ink);}
+  .ib-card-body strong{color:var(--navy);font-weight:600;}
+  .ib-card-stat{font-family:'Fraunces',serif;font-weight:400;font-size:38px;color:var(--gold);line-height:1;letter-spacing:-0.02em;margin-bottom:14px;}
+  @media (max-width:780px){.ib-cards{grid-template-columns:1fr;}}
+
+  .plain-intro{background:var(--cream);border:1px solid var(--line);padding:26px 30px;margin-bottom:28px;}
+  .plain-intro p{font-size:16px;line-height:1.6;color:var(--ink);}
+  .plain-intro p strong{color:var(--navy);font-weight:600;}
+
+  .continuum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .cont-card{background:var(--cream);border-top:4px solid var(--gold);padding:28px 24px;}
+  .cont-code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.18em;font-weight:500;}
+  .cont-name{margin-top:8px;font-family:'Fraunces',serif;font-weight:600;font-size:23px;color:var(--navy);line-height:1.15;letter-spacing:-0.01em;}
+  .cont-ages{margin-top:10px;font-size:14px;color:var(--ink);font-weight:500;}
+  .cont-ages strong{color:var(--navy);font-weight:700;}
+  .cont-desc{margin-top:16px;font-size:14px;line-height:1.55;color:var(--ink);}
+  @media (max-width:780px){.continuum{grid-template-columns:1fr;}}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px;}
+  .sg-cell{background:var(--paper);padding:28px 18px;text-align:center;}
+  .sg-cell.dark{background:var(--navy);color:var(--cream);}
+  .sg-num{font-family:'Fraunces',serif;font-weight:500;font-size:50px;line-height:1;letter-spacing:-0.02em;color:var(--navy);}
+  .sg-cell.dark .sg-num{color:var(--gold-bright);}
+  .sg-num small{font-size:18px;color:var(--gold);}
+  .sg-lbl{margin-top:10px;font-size:12px;line-height:1.35;color:var(--ink);font-weight:500;}
+  .sg-cell.dark .sg-lbl{color:rgba(245,239,225,0.85);}
+  @media (max-width:780px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+
+  .accred{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--navy);border:2px solid var(--navy);}
+  .ac-cell{background:var(--paper);padding:28px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:130px;}
+  .ac-mark{font-family:'Fraunces',serif;font-weight:600;font-size:30px;color:var(--navy);letter-spacing:-0.01em;line-height:1;}
+  .ac-name{margin-top:8px;font-size:10px;color:var(--ink);font-weight:500;line-height:1.3;letter-spacing:0.02em;}
+  @media (max-width:780px){.accred{grid-template-columns:repeat(2,1fr);}}
+
+  .accred-benefits{margin-top:32px;display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--navy);}
+  .ab-row{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center;}
+  .ab-mark{font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--navy);letter-spacing:-0.01em;}
+  .ab-text{font-size:15px;line-height:1.55;color:var(--ink);}
+  .ab-text strong{color:var(--navy);font-weight:600;}
+  @media (max-width:780px){.ab-row{grid-template-columns:1fr;gap:6px;}}
+
+  .facts{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--navy);margin-top:32px;}
+  .fact{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);}
+  .fact-data{font-family:'Fraunces',serif;font-weight:500;font-size:44px;color:var(--navy);letter-spacing:-0.02em;line-height:1;min-width:170px;text-align:right;}
+  .fact-data small{font-size:20px;color:var(--gold);font-weight:400;}
+  .fact-label{font-size:16px;color:var(--ink);line-height:1.45;font-weight:400;}
+  .fact-label strong{color:var(--navy);font-weight:600;}
+  @media (max-width:780px){.fact{grid-template-columns:1fr;gap:4px;} .fact-data{text-align:left;font-size:38px;min-width:0;}}
+
+  .quote-bar{background:var(--cream);border-left:4px solid var(--gold);padding:26px 30px;margin-top:28px;}
+  .quote-bar p{font-size:16px;color:var(--ink);line-height:1.55;}
+  .quote-bar strong{color:var(--navy);font-weight:600;}
+
+  .closing{margin-top:80px;background:var(--navy-deep);color:var(--cream);padding:64px 56px;text-align:center;position:relative;overflow:hidden;}
+  .closing::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(184,134,11,0.12),transparent 70%);pointer-events:none;}
+  .closing h2{font-family:'Fraunces',serif;font-weight:300;color:var(--cream);font-size:clamp(28px,4vw,42px);line-height:1.2;max-width:760px;margin:0 auto 24px;position:relative;}
+  .closing h2 em{font-style:italic;color:var(--gold-bright);font-weight:400;}
+  .closing p{font-family:'Fraunces',serif;font-weight:300;font-size:18px;line-height:1.5;color:rgba(245,239,225,0.85);max-width:600px;margin:0 auto;position:relative;}
+  @media (max-width:780px){.closing{padding:48px 24px;}}
+
+  footer{background:var(--navy-deep);color:rgba(245,239,225,0.6);padding:36px 56px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;border-top:1px solid rgba(245,239,225,0.1);}
+  footer strong{color:var(--gold-bright);font-weight:500;}
+  @media (max-width:780px){footer{padding:28px 20px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="tag">Westhill Institute · Excelencia Académica</div>
+    <h1>Un colegio donde tu hijo <em>pertenece al mundo</em>.</h1>
+    <p class="subtitle">El único colegio totalmente en inglés, laico y con currículo americano en la Ciudad de México que ofrece el continuo completo del Bachillerato Internacional desde preescolar hasta preparatoria.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <section>
+    <div class="eyebrow">Por qué Westhill</div>
+    <div class="headline-fact">
+      <div class="hf-num">1<small>de 4</small></div>
+      <div class="hf-text">Westhill es uno de los <strong>4 únicos colegios en la Ciudad de México</strong> con el <strong>continuo completo del IB</strong>. Es el <strong>único</strong> totalmente en inglés, laico y con currículo americano.</div>
+    </div>
+    <p class="lede">Cuando inscribes a tu hijo en Westhill, no solo eliges un colegio. Eliges una filosofía académica conectada que va desde los 3 años hasta la graduación, reconocida por las mejores universidades en más de <strong>140 países</strong>, y respaldada por un cuerpo docente capacitado bajo estándares internacionales cada año.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sección 01 · El IB en Westhill</div>
+    <h2>No solo impartimos el IB. <em>Ayudamos a darle forma.</em></h2>
+
+    <div class="plain-intro">
+      <p>El <strong>Bachillerato Internacional (IB)</strong> es el programa educativo internacional más respetado del mundo. Los egresados del IB son reconocidos por ser <strong>pensadores independientes, escritores sólidos y seguros en más de un idioma</strong>. Exactamente el perfil que buscan las universidades y los empleadores. Westhill va más allá de impartir este programa. Nuestro trabajo es reconocido a nivel global por el propio IB.</p>
+    </div>
+
+    <div class="ib-hero">
+      <div class="ib-hero-eyebrow">Westhill × Bachillerato Internacional</div>
+      <h3>Un colegio que <em>contribuye al</em> IB, no solo lo sigue.</h3>
+
+      <div class="ib-hero-grid">
+        <div class="ib-hero-cell">
+          <div class="ib-hero-num">2030</div>
+          <div class="ib-hero-lbl"><strong>Totalmente acreditados por el IB hasta 2030.</strong> La visita de acreditación más exitosa en la historia de Westhill.</div>
+        </div>
+        <div class="ib-hero-cell">
+          <div class="ib-hero-num">6<small>en el mundo</small></div>
+          <div class="ib-hero-lbl"><strong>Uno de 6 colegios a nivel global</strong> seleccionados para el primer Proyecto de Investigación-Acción del IB sobre Inclusión.</div>
+        </div>
+        <div class="ib-hero-cell">
+          <div class="ib-hero-num">PDP</div>
+          <div class="ib-hero-lbl"><strong>El Plan de Desarrollo del Programa de Westhill</strong> fue seleccionado y publicado por el IB como ejemplo a nivel mundial.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ib-cards">
+      <div class="ib-card">
+        <div class="ib-card-tag">Proyecto de Investigación-Acción del IB</div>
+        <div class="ib-card-stat">Primero en el Mundo</div>
+        <div class="ib-card-title">Liderando la investigación global del IB sobre inclusión</div>
+        <div class="ib-card-body">Westhill es uno de los <strong>6 únicos colegios en el mundo</strong> seleccionados para el primer Proyecto de Investigación-Acción del IB sobre Inclusión, trabajando directamente con el <strong>profesor Mel Ainscow</strong>, una de las máximas autoridades mundiales en educación inclusiva. Tu hijo aprende en un colegio que está ayudando a definir cómo las aulas del IB apoyan a todos los estudiantes.</div>
+      </div>
+
+      <div class="ib-card">
+        <div class="ib-card-tag">Plan de Desarrollo del Programa IB</div>
+        <div class="ib-card-stat">Publicado Globalmente</div>
+        <div class="ib-card-title">El PDP de Westhill es un ejemplo del IB</div>
+        <div class="ib-card-body">El Plan de Desarrollo del Programa de Westhill, la hoja de ruta sobre cómo un colegio IB crece y mejora, fue <strong>seleccionado por el IB</strong> como un ejemplo global de buenas prácticas y <strong>publicado para que otros colegios aprendan</strong> de él. La forma en que Westhill planea, enseña y evalúa es considerada un modelo a nivel mundial.</div>
+      </div>
+
+      <div class="ib-card">
+        <div class="ib-card-tag">Sede Regional de IBAMEX</div>
+        <div class="ib-card-stat">400+ al Año</div>
+        <div class="ib-card-title">Westhill es donde los educadores del IB vienen a capacitarse</div>
+        <div class="ib-card-body">Cada año, más de <strong>400 directores, coordinadores y maestros</strong> de toda América se capacitan en el campus de Westhill en talleres regionales del IB. Los maestros de Westhill asisten continuamente para mantenerse al día con los métodos más actuales del IB, lo que significa una enseñanza más sólida cada año en el salón de tu hijo.</div>
+      </div>
+
+      <div class="ib-card">
+        <div class="ib-card-tag">Colegio Modelo del IB</div>
+        <div class="ib-card-stat">Reconocido por DC</div>
+        <div class="ib-card-title">Invitados a recibir colegios visitantes</div>
+        <div class="ib-card-body">Westhill ha sido <strong>invitado por la oficina del IB en Washington DC</strong> a recibir colegios visitantes del IB, incluyendo Tampico, como una institución modelo reconocida. Cuando el IB necesita mostrar cómo se ve un colegio IB sólido, envía a la gente a Westhill.</div>
+      </div>
+
+      <div class="ib-card">
+        <div class="ib-card-tag">Visita de Acreditación</div>
+        <div class="ib-card-stat">La Más Exitosa</div>
+        <div class="ib-card-title">Reconocidos en todos los programas</div>
+        <div class="ib-card-body">La visita de acreditación más reciente del IB fue la <strong>más exitosa en la historia del colegio</strong>, con elogios en los tres programas (PYP, MYP, DP). El colegio de tu hijo está evaluado formalmente y confirmado para cumplir con estándares internacionales hasta <strong>2030</strong>.</div>
+      </div>
+
+      <div class="ib-card">
+        <div class="ib-card-tag">Autorización Continua</div>
+        <div class="ib-card-stat">Desde 2013</div>
+        <div class="ib-card-title">Más de una década del continuo IB completo</div>
+        <div class="ib-card-body">Westhill tiene <strong>autorización completa del continuo IB desde 2013</strong>. Más de una década de implementación formal, evaluación y mejora continua en PYP, MYP y DP. Tu hijo entra a un programa maduro y consolidado, no a uno que apenas se está construyendo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sección 02 · El Continuo IB</div>
+    <h2>Una filosofía. <em>Doce años.</em> De preescolar a graduación.</h2>
+
+    <div class="plain-intro">
+      <p>Desde los 3 hasta los 18 años, tu hijo sigue <strong>una filosofía de aprendizaje conectada</strong>, no un mosaico de programas separados. Los hábitos de pensamiento crítico inician en preescolar, se profundizan en secundaria y culminan con un diploma de preparatoria reconocido a nivel mundial. <strong>Sin choques de transición entre niveles. Sin empezar de cero.</strong> Solo una educación continua, cada vez más rigurosa.</p>
+    </div>
+
+    <div class="continuum">
+      <div class="cont-card">
+        <div class="cont-code">PYP</div>
+        <div class="cont-name">Programa de los Años Primarios</div>
+        <div class="cont-ages"><strong>De 3 a 11 años</strong> · Preescolar a 5° grado</div>
+        <p class="cont-desc">Los estudiantes aprenden a través de la curiosidad y la indagación, haciendo preguntas y conectando ideas entre materias. Sienta las bases para ser un pensador seguro e independiente.</p>
+      </div>
+      <div class="cont-card">
+        <div class="cont-code">MYP</div>
+        <div class="cont-name">Programa de los Años Intermedios</div>
+        <div class="cont-ages"><strong>De 11 a 16 años</strong> · 6° a 10° grado</div>
+        <p class="cont-desc">Los estudiantes cursan 8 áreas de conocimiento y aprenden a aplicarlas a retos del mundo real. Desarrolla una escritura sólida, habilidades de investigación y la disciplina necesaria para el Programa del Diploma.</p>
+      </div>
+      <div class="cont-card">
+        <div class="cont-code">DP</div>
+        <div class="cont-name">Programa del Diploma</div>
+        <div class="cont-ages"><strong>De 16 a 18 años</strong> · 11° y 12° grado</div>
+        <p class="cont-desc">El diploma reconocido a nivel mundial, aceptado por las mejores universidades en más de 140 países. Incluye una monografía de investigación y un proyecto independiente. Los estudiantes llegan a la universidad ya preparados para ello.</p>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="sg-cell">
+        <div class="sg-num">119</div>
+        <div class="sg-lbl">Colegios del Mundo IB<br>en México</div>
+      </div>
+      <div class="sg-cell">
+        <div class="sg-num">62</div>
+        <div class="sg-lbl">Ofrecen PYP<br>a nivel nacional</div>
+      </div>
+      <div class="sg-cell">
+        <div class="sg-num">49</div>
+        <div class="sg-lbl">Ofrecen MYP<br>a nivel nacional</div>
+      </div>
+      <div class="sg-cell dark">
+        <div class="sg-num">4</div>
+        <div class="sg-lbl">Continuo completo<br>en la Ciudad de México</div>
+      </div>
+    </div>
+
+    <div class="quote-bar">
+      <p>Entre los 4 colegios con continuo IB completo en la Ciudad de México, Westhill es <strong>el único</strong> que combina: <strong>enseñanza totalmente en inglés</strong>, <strong>currículo americano</strong>, <strong>identidad laica</strong> y <strong>preescolar hasta preparatoria</strong> en un solo programa continuo.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sección 03 · Acreditaciones</div>
+    <h2>Cinco acreditaciones. <em>Una promesa.</em></h2>
+
+    <div class="plain-intro">
+      <p>Una acreditación es un <strong>sello de aprobación independiente</strong> de un organismo internacional o nacional reconocido. Un equipo experto externo ha visitado Westhill, examinado cada programa y confirmado que cumple con sus estándares. Cinco organismos diferentes lo han hecho. <strong>Juntos, hacen que los diplomas de Westhill sean válidos y aceptados en cualquier lugar al que tu hijo quiera ir.</strong></p>
+    </div>
+
+    <div class="accred">
+      <div class="ac-cell">
+        <div class="ac-mark">IB</div>
+        <div class="ac-name">Bachillerato<br>Internacional</div>
+      </div>
+      <div class="ac-cell">
+        <div class="ac-mark">SAIS</div>
+        <div class="ac-name">Southern Association<br>of Independent Schools</div>
+      </div>
+      <div class="ac-cell">
+        <div class="ac-mark">Cognia</div>
+        <div class="ac-name">Acreditación<br>Global</div>
+      </div>
+      <div class="ac-cell">
+        <div class="ac-mark">SEP</div>
+        <div class="ac-name">Secretaría de<br>Educación Pública</div>
+      </div>
+      <div class="ac-cell">
+        <div class="ac-mark">UNAM</div>
+        <div class="ac-name">Universidad Nacional<br>Autónoma de México</div>
+      </div>
+    </div>
+
+    <div class="accred-benefits">
+      <div class="ab-row">
+        <div class="ab-mark">IB</div>
+        <div class="ab-text"><strong>El Diploma del IB</strong> es la credencial de preparatoria más universalmente aceptada del mundo. Las mejores universidades en más de 140 países buscan activamente a los egresados del IB y con frecuencia les ofrecen colocación avanzada o créditos académicos.</div>
+      </div>
+      <div class="ab-row">
+        <div class="ab-mark">SAIS</div>
+        <div class="ab-text"><strong>El mismo organismo acreditador</strong> que utilizan los principales colegios independientes del sur de Estados Unidos. La membresía con SAIS significa que Westhill se mide con los mismos estándares que los mejores colegios privados americanos. Esto hace que la transición a universidades estadounidenses sea fluida.</div>
+      </div>
+      <div class="ab-row">
+        <div class="ab-mark">Cognia</div>
+        <div class="ab-text"><strong>Un acreditador global</strong> reconocido en más de 80 países. La acreditación de Cognia garantiza que el diploma de Westhill sea aceptado en universidades y colegios de todo el mundo, incluyendo traslados si tu familia se muda al extranjero.</div>
+      </div>
+      <div class="ab-row">
+        <div class="ab-mark">SEP</div>
+        <div class="ab-text"><strong>Validez total en México.</strong> Tu hijo recibe un certificado mexicano de preparatoria reconocido por la SEP, abriendo las puertas a cualquier universidad mexicana y cumpliendo todos los requisitos nacionales.</div>
+      </div>
+      <div class="ab-row">
+        <div class="ab-mark">UNAM</div>
+        <div class="ab-text"><strong>Respaldo de la universidad más prestigiosa de México.</strong> El programa de preparatoria de Westhill está reconocido por la UNAM. Tu hijo se gradúa con un diploma validado por la UNAM junto con los diplomas de Estados Unidos y del IB.</div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="fact-data">3</div>
+        <div class="fact-label"><strong>Diplomas al graduarse:</strong> Preparatoria estadounidense, Diploma del IB y UNAM. Tu hijo sale de Westhill listo para cualquier universidad en cualquier país.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sección 04 · La Comunidad</div>
+    <h2>Una comunidad <em>auténticamente global</em>, en crecimiento.</h2>
+
+    <p class="lede">Más que un alumnado diverso. Westhill es una experiencia diaria de perspectivas, idiomas y amistades de todo el mundo. Tu hijo crece aprendiendo al lado de familias de cuarenta países distintos, con maestros provenientes de veinte.</p>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="fact-data">1992</div>
+        <div class="fact-label"><strong>Año de fundación.</strong> Más de 30 años educando a familias de la Ciudad de México.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">712</div>
+        <div class="fact-label"><strong>Alumnos inscritos</strong> en el ciclo 2025-26. Un crecimiento del 3% respecto a los 690 del año anterior.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">40<small>+</small></div>
+        <div class="fact-label"><strong>Nacionalidades</strong> representadas en la comunidad de Westhill.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">20<small>+</small></div>
+        <div class="fact-label"><strong>Países representados</strong> entre los maestros de Westhill.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">60<small>/40</small></div>
+        <div class="fact-label"><strong>Proporción de alumnos extranjeros y mexicanos</strong> en general. El campus Cárpatos alcanza 70/30.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">94<small>%</small></div>
+        <div class="fact-label"><strong>Tasa de retención de maestros</strong>, frente al 60% de hace tres años. Los maestros que tu hijo conoce en septiembre son los mismos que terminan el ciclo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sección 05 · Resultados Académicos</div>
+    <h2>Por encima del estándar internacional. <em>Cada grado. Cada materia.</em></h2>
+
+    <div class="plain-intro">
+      <p>La <strong>evaluación NWEA MAP Growth</strong> es el referente internacional más utilizado en el mundo para medir el aprendizaje estudiantil, aplicada a <strong>más de 13 millones de estudiantes en 145 países</strong>. Compara el desempeño de tu hijo con un promedio global, no solo con otros colegios mexicanos. Los alumnos de preparatoria de Westhill consistentemente <strong>superan ese promedio global</strong> en cada materia evaluada.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="fact-data">+6.4</div>
+        <div class="fact-label"><strong>Lectura en 10° grado:</strong> puntos por encima del estándar internacional NWEA.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">+6.0</div>
+        <div class="fact-label"><strong>Lectura en 11° grado:</strong> puntos por encima del estándar internacional NWEA.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">+5.5</div>
+        <div class="fact-label"><strong>Matemáticas en 10° grado:</strong> puntos por encima del estándar internacional NWEA.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">+5.0</div>
+        <div class="fact-label"><strong>Matemáticas en 11° grado:</strong> puntos por encima del estándar internacional NWEA.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">+5.8</div>
+        <div class="fact-label"><strong>Uso del Lenguaje en 10° grado:</strong> puntos por encima del estándar internacional NWEA.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">+5.5</div>
+        <div class="fact-label"><strong>Uso del Lenguaje en 11° grado:</strong> puntos por encima del estándar internacional NWEA.</div>
+      </div>
+    </div>
+
+    <div class="quote-bar">
+      <p>En cada grado de preparatoria evaluado y en cada materia (Lectura, Matemáticas, Uso del Lenguaje), los estudiantes de Westhill superan el estándar internacional por <strong>5 a 6.5 puntos RIT</strong>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Sección 06 · Más Allá del Aula</div>
+    <h2>Una educación global <em>en acción</em>.</h2>
+
+    <p class="lede">El aprendizaje de tu hijo no se detiene en la puerta del colegio. Los estudiantes de Westhill viajan, hacen intercambios y se sumergen en culturas de cinco continentes como parte de su trayectoria académica.</p>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="fact-data">5</div>
+        <div class="fact-label"><strong>Destinos de intercambio internacional:</strong> Praga, Islandia, Japón, Nueva Zelanda y Corea.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">3<small>meses</small></div>
+        <div class="fact-label"><strong>Estancia en Nueva Zelanda.</strong> La primera generación de Westhill en estudiar en el extranjero completó un trimestre completo en Botany Downs Secondary College (febrero a abril de 2025).</div>
+      </div>
+      <div class="fact">
+        <div class="fact-data">100<small>%</small></div>
+        <div class="fact-label"><strong>Satisfacción de los padres</strong> en el Viaje CAS 2025 a Praga (8° a 11° grado).</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="closing">
+  <h2>Un colegio. <em>Una promesa.</em> Una educación reconocida globalmente desde el primer día de preescolar hasta la graduación.</h2>
+  <p>Westhill Institute · Ciudad de México</p>
+</div>
+
+<footer>
+  Westhill Institute · Fundado en 1992 · <strong>Campus Cárpatos y Santa Fe · Ciudad de México</strong>
+</footer>
+
+</body>
+</html>
